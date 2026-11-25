@@ -28,7 +28,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd)}.nav b{margin-right:auto;font-size:1.15rem}.nav button{font:inherit;font-size:1.05rem;font-weight:600;padding:10px 24px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}.nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}.qz{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}@media(max-width:720px){.qz{grid-template-columns:1fr}}.ql{display:flex;flex-direction:column;gap:8px}.qi{text-align:left;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer}.qi.on{border-color:var(--ac)}.qi b{display:block;margin-bottom:6px}.qi small{color:var(--mut)}.pb{display:block;height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:4px 0}.pb i{display:block;height:100%;background:var(--ac);border-radius:99px}.op{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}.op.ok{border-color:#16a34a;background:rgba(22,163,74,.18)}.op.no{border-color:#dc2626;background:rgba(220,38,38,.18)}
 [hidden]{display:none}
 </style></head><body><nav class="nav"><b>Anatomie I</b><button id="n1" class="on">Muskel-Lernen</button><button id="n2">Quiz</button></nav><main><div id="a1">
-<h1>Muskel-Lernseite</h1><p class="sub">Anatomie I · SRH Fachschulen · Dozentin: Elena Weber (Hüfte, Knie, Unterschenkel/Fuß, Schulter, Ellenbogen, Unterarm)</p>
+<h1>Muskel-Lernseite</h1><p class="sub">Anatomie I · SRH Fachschulen · Dozentin: Elena Weber (Hüfte, Knie, Unterschenkel/Fuß, Schulter, Ellenbogen, Unterarm, Hand, Wirbelsäule, Thorax)</p>
 <div class="tabs"><button id="t1" class="on">Übersicht</button><button id="t2">Suche nach Struktur</button><button id="t3">Suche nach Bewegung</button></div>
 <section id="ov"><div class="bar"><select id="rg"></select><input id="q1" placeholder="Filter (Muskel, Ursprung, Ansatz, Funktion, Nerv …)"></div><p class="cnt" id="c1"></p>
 <div class="tw"><table><thead><tr><th>Muskel</th><th>Ursprung</th><th>Ansatz</th><th>Funktion</th><th>Innervation</th></tr></thead><tbody id="tb"></tbody></table></div></section>
@@ -114,8 +114,12 @@ M. supinator|6|Olecranon der Ulna, Epicondylus lateralis des Humerus, Lig. colla
 M. abductor pollicis longus|6|Dorsalflächen von Radius und Ulna, Membrana interossea|Basis des Os metacarpi I|proximales HaG: Radialabduktion; Daumensattelgelenk: Abduktion|N. radialis (C6–8)|7:67
 M. extensor pollicis brevis|6|Dorsalfläche des Radius, Membrana interossea (distal vom M. abductor pollicis longus)|Basis der Grundphalanx des Daumens|proximales HaG: Radialabduktion; Daumensattel- und Grundgelenk: Ex|N. radialis (C6–8)|7:68
 M. extensor pollicis longus|6|Dorsalfläche der Ulna, Membrana interossea|Basis der Endphalanx des Daumens|HaG: Dorsalextension, Radialabduktion; Daumensattelgelenk: Ad; Daumengrund- und Endgelenk: Ex|N. radialis (C6–8)|7:69
-M. extensor indicis|6|Dorsalfläche der Ulna, Membrana interossea|Dorsalaponeurose des 2. Fingers|HaG: Dorsalextension; Finger 2: Dorsalextension|N. radialis (C6–8)|7:70`;
-const R=["Alle Regionen","Hüfte & Gesäß","Oberschenkel & Knie","Unterschenkel & Fuß","Schulter & Rumpf","Oberarm & Ellenbogen","Unterarm & Hand"];
+M. extensor indicis|6|Dorsalfläche der Ulna, Membrana interossea|Dorsalaponeurose des 2. Fingers|HaG: Dorsalextension; Finger 2: Dorsalextension|N. radialis (C6–8)|7:70
+M. scalenus anterior|7|Tubercula anteriora der Procc. transversi des 3.–6. Halswirbels|1. Rippe|Inspiration (Heben der oberen Rippen); einseitig Lateralflexion der HWS zur ipsilateralen Seite; beidseitig Ventralflexion des Halses|direkte Äste aus Plexus cervicalis und Plexus brachialis|8:117
+M. scalenus medius|7|Tubercula posteriora der Procc. transversi des 3.–7. Halswirbels|1. Rippe|=|=|8:117
+M. scalenus posterior|7|Tubercula posteriora der Procc. transversi des 5.–7. Halswirbels|2. Rippe|=|=|8:117
+Diaphragma (Zwerchfell)|7|Pars costalis: Unterrand des Rippenbogens (7.–12. Rippe); Pars lumbalis: LWK 1–3, 2. und 3. Zwischenwirbelscheibe, Lig. longitudinale anterius, Psoas- und Quadratusarkade; Pars sternalis: Hinterfläche des Proc. xiphoideus|Centrum tendineum|wichtigster Inspirationsmuskel (Zwerchfell- bzw. Bauchatmung); Mitwirkung bei der Bauchpresse|N. phrenicus aus dem Plexus cervicalis (C3–5)|8:124`;
+const R=["Alle Regionen","Hüfte & Gesäß","Oberschenkel & Knie","Unterschenkel & Fuß","Schulter & Rumpf","Oberarm & Ellenbogen","Unterarm & Hand","Wirbelsäule & Thorax"];
 const X={Fx:"Flexion",Ex:"Extension",Ab:"Abduktion",Ad:"Adduktion",AR:"Außenrotation",IR:"Innenrotation",HG:"Hüftgelenk",KG:"Kniegelenk",SG:"Schultergelenk",EG:"Ellenbogengelenk",HaG:"Handgelenk",OSG:"oberes Sprunggelenk",USG:"unteres Sprunggelenk"};
 let pv=[];const M=D.split("\n").map(l=>{let r=l.split("|").map((c,i)=>c==="="?pv[i]:c);pv=r;return{n:r[0],g:+r[1],u:r[2],a:r[3],f:r[4].replace(/\b(Fx|Ex|Ab|Ad|AR|IR|HG|KG|SG|EG|HaG|OSG|USG)\b/g,m=>X[m]),v:r[5],p:r[6]}});
 const $=i=>document.getElementById(i),E=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])),N=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -124,7 +128,7 @@ $("rg").innerHTML=R.map((r,i)=>`<option value="${i}">${E(r)}</option>`).join("")
 function ov(){const q=$("q1").value.trim(),g=+$("rg").value,nq=N(q);
 const L=M.filter(m=>(!g||m.g===g)&&(!nq||N([m.n,m.u,m.a,m.f,m.v].join(" ")).includes(nq)));
 $("c1").textContent=L.length+" von "+M.length+" Muskeln";
-$("tb").innerHTML=L.map(m=>`<tr><td><b>${H(m.n,q)}</b><small>${E(R[m.g])}</small><small>${ref(m)}</small><button class="tg" data-i="${M.indexOf(m)}">Abbildung</button></td><td>${H(m.u,q)}</td><td>${H(m.a,q)}</td><td>${H(m.f,q)}</td><td>${H(m.v,q)}</td></tr>`).join("")}
+$("tb").innerHTML=L.map(m=>`<tr><td><b>${H(m.n,q)}</b><small>${E(R[m.g])}</small><small>${ref(m)}</small>${(IMG[M.indexOf(m)]||[]).length?`<button class="tg" data-i="${M.indexOf(m)}">Abbildung</button>`:""}</td><td>${H(m.u,q)}</td><td>${H(m.a,q)}</td><td>${H(m.f,q)}</td><td>${H(m.v,q)}</td></tr>`).join("")}
 const NV=/Nn?\. [a-z]+(?: (?:longus|profundus|superficialis|communis|inferior|superior|scapulae))?|Plexus [a-z]+|Ansa cervicalis/g;
 function sg(f){const s=new Set();M.forEach(m=>{if(f==="v")(m.v.match(NV)||[]).forEach(x=>s.add(x));else m[f].split(/[;,:()]/).map(x=>x.trim().replace(/^(der|des|die|und)\s/,"")).forEach(x=>{if(x.length>4&&x.length<40&&!/^(Caput (longum|breve|mediale|laterale|humerale|ulnare|radiale|sternale|claviculare)|Pars \w+|tief|oberfl|kranial|kaudal|Gemellus)/.test(x))s.add(x)})});return[...s].sort((a,b)=>a.localeCompare(b,"de"))}
 function su(){const f=$("fd").value,q=$("q2").value.trim(),nq=N(q),nm={u:"Ursprung",a:"Ansatz",v:"Nerv"};
@@ -153,10 +157,10 @@ $("mc").onclick=e=>{if(e.target.tagName==="BUTTON"){sm=e.target.textContent.repl
 mj();
 const IMG=[["images/m00.jpg"],["images/m01.jpg"],["images/m02.jpg"],["images/m03.jpg"],["images/m04.jpg"],["images/m05.jpg"],["images/m06.jpg"],["images/m07.jpg"],["images/m08.jpg"],["images/m09.jpg"],["images/m10.jpg"],["images/m11.jpg"],["images/m12.jpg"],["images/m13.jpg"],["images/m14.jpg"],["images/m15.jpg"],["images/m16.jpg"],["images/m17.jpg"],["images/m18.jpg"],["images/m19.jpg"],["images/m20.jpg"],["images/m21.jpg"],["images/m22.jpg"],["images/m23.jpg"],["images/m24.jpg"],["images/m25.jpg"],["images/m26.jpg"],["images/m27.jpg"],["images/m28.jpg"],["images/m29.jpg"],["images/m30.jpg"],["images/m31.jpg"],["images/m32.jpg"],["images/m33.jpg"],["images/m34.jpg"],["images/m35.jpg"],["images/m36.jpg"],["images/m37.jpg"],["images/m38.jpg"],["images/m39.jpg"],["images/m40.jpg"],["images/m41.jpg"],["images/m42.jpg"],["images/m43.jpg"],["images/m44.jpg"],["images/m45.jpg"],["images/m46.jpg"],["images/m47.jpg"],["images/m48.jpg"],["images/m49.jpg"],["images/m50.jpg"],["images/m51.jpg"],["images/m52.jpg"],["images/m53.jpg"],["images/m54.jpg"],["images/m55.jpg"],["images/m56.jpg"],["images/m57.jpg"],["images/m58.jpg"],["images/m59.jpg"],["images/m60.jpg"],["images/m61.jpg"],["images/m62.jpg"],["images/m63.jpg"],["images/m64.jpg"],["images/m65.jpg"],["images/m66.jpg"],["images/m67.jpg"],["images/m68.jpg"],["images/m69.jpg"],["images/m70.jpg"],["images/m71.jpg"],["images/m72.jpg"],["images/m73.jpg"],["images/m74.jpg"],["images/m75.jpg"],["images/m76.jpg"]];
 const ref=m=>{const[t,p]=m.p.split(":");return"Skript: Teil "+t+" · Folie "+p};
-function sk(m){return'<div class="sk">'+IMG[M.indexOf(m)].map(u=>`<img loading="lazy" alt="Abbildung zu ${E(m.n)}" src="${u}" data-r="${ref(m)}">`).join("")+`</div><p class="cap">Abbildungen aus dem Skript (${ref(m).slice(8)}): Der Muskel ist eingezeichnet, Ursprung und Ansatz liegen an den jeweiligen Knochenstellen.</p>`}
-const det=m=>`<details><summary>Abbildungen aus dem Skript</summary>${sk(m)}</details>`;
+function sk(m){return'<div class="sk">'+(IMG[M.indexOf(m)]||[]).map(u=>`<img loading="lazy" alt="Abbildung zu ${E(m.n)}" src="${u}" data-r="${ref(m)}">`).join("")+`</div><p class="cap">Abbildungen aus dem Skript (${ref(m).slice(8)}): Der Muskel ist eingezeichnet, Ursprung und Ansatz liegen an den jeweiligen Knochenstellen.</p>`}
+const det=m=>(IMG[M.indexOf(m)]||[]).length?`<details><summary>Abbildungen aus dem Skript</summary>${sk(m)}</details>`:"";
 $("tb").onclick=e=>{const b=e.target.closest(".tg");if(!b)return;const tr=b.closest("tr"),nx=tr.nextElementSibling;if(nx&&nx.className==="skr"){nx.remove();return}const r=document.createElement("tr");r.className="skr";r.innerHTML=`<td colspan="5">${sk(M[+b.dataset.i])}</td>`;tr.after(r)};
-const QT=[[2,"Becken & Hüftgelenk"],[3,"Kniegelenk"],[4,"Unterschenkel & Fuß"],[5,"Schultergürtel & Schultergelenk"],[6,"Ellenbogengelenk & Unterarm"],[7,"Hand"]],CATS=["Knochen & Gelenke","Bänder","Muskeln","Palpation"];
+const QT=[[1,"Einführung"],[2,"Becken & Hüftgelenk"],[3,"Kniegelenk"],[4,"Unterschenkel & Fuß"],[5,"Schultergürtel & Schultergelenk"],[6,"Ellenbogengelenk & Unterarm"],[7,"Hand"],[8,"Wirbelsäule & Thorax"]],CATS=["Terminologie","Knochen & Gelenke","Bänder","Muskeln","Palpation"];
 const HQ=String.raw`2~Knochen & Gelenke~Aus welchen drei Knochen besteht das Hüftbein (Os coxae)?~Os ilium, Os pubis, Os ischii~Os sacrum, Os coccygis, Os ilium~Os ilium, Femur, Os sacrum~Os pubis, Os sacrum, Os coccygis
 2~Knochen & Gelenke~Wo treffen Darmbein, Schambein und Sitzbein aufeinander?~Im Acetabulum (Hüftgelenkpfanne)~An der Symphysis pubica~Am Promontorium~Am Hiatus sacralis
 2~Knochen & Gelenke~Bis zu welchem Alter besteht im Acetabulum die knorpelige Y-Fuge?~Bis zum 13.–16. Lebensjahr~Bis zum 3. Lebensjahr~Bis zum 8. Lebensjahr~Lebenslang
@@ -334,7 +338,78 @@ const HQ=String.raw`2~Knochen & Gelenke~Aus welchen drei Knochen besteht das Hü
 7~Muskeln~Welche Muskeln verlaufen im 4. Sehnenfach?~M. extensor digitorum und M. extensor indicis~M. extensor digiti minimi~M. extensor carpi ulnaris~M. extensor pollicis longus
 7~Muskeln~Welcher Muskel verläuft im 5. Sehnenfach?~M. extensor digiti minimi~M. extensor carpi ulnaris~M. extensor indicis~M. extensor pollicis brevis
 7~Muskeln~Welcher Muskel verläuft im 6. Sehnenfach?~M. extensor carpi ulnaris~M. extensor digiti minimi~M. extensor pollicis longus~M. extensor digitorum
-7~Muskeln~Wie heißt die Gruppe M. brachioradialis, M. extensor carpi radialis longus und brevis?~Radialisgruppe~Oberflächliche Beuger~Tiefe Extensoren~Pronatorengruppe`;
+7~Muskeln~Wie heißt die Gruppe M. brachioradialis, M. extensor carpi radialis longus und brevis?~Radialisgruppe~Oberflächliche Beuger~Tiefe Extensoren~Pronatorengruppe
+1~Terminologie~Was bedeutet das griechische Wort "anatomein"?~Aufschneiden, zergliedern~Beobachten, untersuchen~Heilen, behandeln~Zusammensetzen
+1~Terminologie~Wer veröffentlichte 1542 das Werk "De Humani Corporis Fabrica"?~Andreas Vesalius~Leonardo da Vinci~Galen~Hippokrates
+1~Terminologie~Wo wurden im 3. Jahrhundert v. Chr. die ersten belegten Sektionen durchgeführt?~Alexandria~Athen~Rom~Padua
+1~Terminologie~Wie lässt sich "Endokarditis" zerlegen?~Endo (innen) + kard (Herz) + itis (Entzündung)~Endo (außen) + kard (Herz) + itis (Entzündung)~Endo (innen) + kard (Herz) + pathie (Erkrankung)~Epi (auf) + kard (Herz) + itis (Entzündung)
+1~Terminologie~Was bedeutet "ventral"?~Zum Bauch gelegen~Zum Rücken gelegen~Weiter außen gelegen~Zur Körpertiefe hin
+1~Terminologie~Was bedeutet "profundus"?~Zur Körpertiefe hin~Zur Oberfläche hin~Weiter vorn gelegen~Weiter außen gelegen
+1~Terminologie~Was bedeutet "proximalis" an den Extremitäten?~Rumpfnah~Rumpffern~Zur Handfläche gelegen~Zur Fußsohle gelegen
+1~Terminologie~Welche Lagebezeichnung gehört zur Handfläche?~palmaris~plantaris~distalis~dorsalis
+1~Terminologie~Wie heißt die Achse, die den Körper von vorne nach hinten durchdringt?~Sagittale Achse~Longitudinale Achse~Transversale Achse~Zirkuläre Achse
+1~Terminologie~Welche Farbe bezeichnen "niger" und "melano"?~Schwarz~Weiß~Rot~Gelb
+1~Terminologie~Was ist eine Nomenklatur?~Sammlung von Namen, die nach bestimmten Regeln gebildet wurden~Gesamtheit aller medizinischen Fachausdrücke~Lehre vom Körperbau~Lehre von der Entstehung des Menschen
+1~Terminologie~Welcher Teil der Ausbildung behandelt das Bewegungssystem?~Anatomie I~Anatomie II~Anatomie III~Embryologie
+1~Knochen & Gelenke~Wie viele Knochen hat ein Erwachsener?~206–214~150–160~250–260~300–320
+1~Knochen & Gelenke~Welcher Knochen ist der kleinste des Körpers?~Steigbügel (Mittelohr)~Os pisiforme~Patella~Os lunatum
+1~Knochen & Gelenke~Wie lange dauert der gesamte Skelettumbau etwa?~Etwa 10 Jahre~Etwa 1 Jahr~Etwa 3 Jahre~Etwa 30 Jahre
+1~Knochen & Gelenke~Zu welcher Knochenart zählt die Patella?~Sesambein~Platter Knochen~Röhrenknochen~Kurzer Knochen
+1~Knochen & Gelenke~Zu welcher Knochenart zählen Hand- und Fußwurzelknochen?~Kurze Knochen~Platte Knochen~Röhrenknochen~Sesambeine
+1~Knochen & Gelenke~Welcher Knochen zählt zu den platten Knochen?~Scapula~Humerus~Os lunatum~Patella
+1~Knochen & Gelenke~Wie heißt der Schaft eines Röhrenknochens?~Diaphyse~Epiphyse~Apophyse~Metaphyse
+1~Knochen & Gelenke~Welche Knochenverbindung ist das Os sacrum beim Erwachsenen?~Synostose~Synchondrose~Syndesmose~Diarthrose
+1~Knochen & Gelenke~Was ist die Membrana interossea zwischen Ulna und Radius?~Syndesmose (Bandhaft)~Synchondrose~Synostose~Echtes Gelenk
+1~Knochen & Gelenke~Was kennzeichnet echte Gelenke (Diarthrosen)?~Gelenkspalt mit hyalin überknorpelten Gelenkflächen~Füllgewebe zwischen den Knochen~Verbindung nur durch Bindegewebe~Knochengewebe zwischen den Skelettanteilen
+1~Knochen & Gelenke~Wie viele Freiheitsgrade hat ein Kugelgelenk?~3~1~2~4
+1~Knochen & Gelenke~Was bedeutet "Tuberositas"?~Rauigkeit~Höcker~Rolle~Einschnitt
+1~Knochen & Gelenke~Was bedeutet "Epicondylus"?~Überknorren~Gelenkknorren~Leiste~Fortsatz
+1~Palpation~Welcher Knochenpunkt ist die tastbare Spitze des Ellenbogens?~Olecranon~Epicondylus medialis~Caput radii~Acromion
+1~Palpation~Welcher Knochenpunkt ist hinten an der Ferse tastbar?~Tuber calcanei~Malleolus medialis~Caput fibulae~Tuberositas tibiae
+8~Knochen & Gelenke~Aus wie vielen Wirbeln besteht die Wirbelsäule insgesamt?~32–33~24~28~36
+8~Knochen & Gelenke~Wie viele Hals-, Brust- und Lendenwirbel gibt es?~7, 12 und 5~12, 7 und 5~7, 10 und 5~5, 12 und 7
+8~Knochen & Gelenke~Wie viele präsakrale Wirbel hat die freie Wirbelsäule?~24~23~25~12
+8~Knochen & Gelenke~Welche Krümmung hat die Brustwirbelsäule?~Thorakalkyphose~Thorakallordose~Zervikalkyphose~Lumbalkyphose
+8~Knochen & Gelenke~Wann entwickelt sich die Halslordose?~Beim Kopfanheben nach etwa 2–3 Monaten~Beim Sitzen nach etwa 6 Monaten~Beim Stehen nach etwa einem Jahr~Schon vor der Geburt
+8~Knochen & Gelenke~Wodurch bildet sich die Lendenlordose aus?~Durch das Stehen nach etwa einem Jahr~Durch das Kopfanheben~Durch das Sitzen~Durch das Krabbeln
+8~Knochen & Gelenke~Wie viele Disci intervertebrales (Bandscheiben) gibt es?~23~32~24~25
+8~Knochen & Gelenke~Wie dick sind die Bandscheiben in der LWS?~9 mm~3 mm~5 mm~15 mm
+8~Knochen & Gelenke~Wie hoch ist der Wassergehalt des Nucleus pulposus?~80–85 %~40–50 %~60–65 %~95–99 %
+8~Knochen & Gelenke~Wie ist der Anulus fibrosus aufgebaut?~Faserknorpelige Lamellen mit gegenläufigem Faserverlauf~Gallertartiges Gewebe mit hohem Wassergehalt~Hyaliner Knorpel~Straffe Bänder ohne Schichtung
+8~Knochen & Gelenke~Welche Funktion hat der Nucleus pulposus?~Wasserkissen als Stoßdämpfer mit gleichmäßiger Druckverteilung~Zugfeste Hülle der Bandscheibe~Ansatz der Wirbelsäulenbänder~Bildung von Blutzellen
+8~Knochen & Gelenke~Warum sind wir morgens größer als abends?~Die Bandscheiben verlieren unter Belastung Wasser~Die Wirbelkörper werden abends breiter~Die Gelenkknorpel quellen nachts auf~Die Rippen senken sich
+8~Knochen & Gelenke~Was fehlt dem Atlas?~Wirbelkörper und Dornfortsatz~Querfortsätze~Foramen vertebrale~Obere Gelenkflächen
+8~Knochen & Gelenke~Welcher Wirbel besitzt den Dens axis?~Axis (2. Halswirbel)~Atlas (1. Halswirbel)~7. Halswirbel~1. Brustwirbel
+8~Knochen & Gelenke~Welche Bewegung ermöglicht die Articulatio atlantoaxialis?~Drehbewegungen des Kopfes~Nicken des Kopfes~Seitneigung allein~Keine, sie ist straff
+8~Knochen & Gelenke~Welche Gelenkform hat die Articulatio atlantooccipitalis?~Eigelenk~Kugelgelenk~Scharniergelenk~Planes Gelenk
+8~Knochen & Gelenke~Was enthalten die Foramina transversaria?~A. vertebralis (ab dem 6. Halswirbel)~N. phrenicus~Rückenmark~V. cava superior
+8~Knochen & Gelenke~Was kennzeichnet die Brustwirbel?~Gelenkflächen für die Rippen~Gegabelte Dornfortsätze~Foramen transversarium~Keilförmige Wirbelkörper
+8~Knochen & Gelenke~Was sind die Procc. costales der Lendenwirbel entwicklungsgeschichtlich?~Rippenrudimente~Gelenkfortsätze~Dornfortsätze~Zwischenwirbelscheiben
+8~Knochen & Gelenke~Wie viele Bewegungssegmente hat die Wirbelsäule?~25~23~24~32
+8~Knochen & Gelenke~Was liegt am Hiatus sacralis vor?~Ende des Wirbelkanals~Beginn des Wirbelkanals~Austritt der A. vertebralis~Gelenkfläche zum Iliosakralgelenk
+8~Knochen & Gelenke~Wie viel größer ist die Rotationsfähigkeit der BWS im Vergleich zur LWS?~Fast 7-mal größer~Gleich groß~Etwa doppelt so groß~Deutlich kleiner
+8~Knochen & Gelenke~Welche Rippen sind echte Rippen (Costae verae)?~Rippe 1–7~Rippe 1–10~Rippe 8–10~Rippe 11–12
+8~Knochen & Gelenke~Welche Rippen sind freie Rippen (Costae fluctuantes)?~Rippe 11 und 12~Rippe 8–10~Rippe 1–7~Rippe 7–12
+8~Knochen & Gelenke~Aus welchen Teilen besteht das Sternum?~Manubrium, Corpus, Proc. xiphoideus~Caput, Collum, Corpus~Basis, Corpus, Apex~Manubrium, Collum, Proc. xiphoideus
+8~Knochen & Gelenke~Welche Abschnitte hat eine Rippe von dorsal nach ventral?~Caput, Collum, Corpus costae~Corpus, Collum, Caput costae~Basis, Corpus, Apex~Manubrium, Corpus, Proc. xiphoideus
+8~Bänder~Welche Bänder gehören zu den Wirbelkörperbändern?~Lig. longitudinale anterius und posterius~Ligg. flava und interspinalia~Lig. supraspinale und nuchae~Ligg. intertransversaria
+8~Bänder~Welche Bänder gehören zu den Wirbelbogenbändern?~Ligg. flava, interspinalia, supraspinale, nuchae, intertransversaria~Lig. longitudinale anterius und posterius~Lig. alaria und Lig. apicis dentis~Lig. sacrotuberale und sacrospinale
+8~Bänder~Wie heißen die gelben Bänder?~Ligg. flava~Ligg. alaria~Ligg. interspinalia~Ligg. intertransversaria
+8~Bänder~Wohin geht das Lig. supraspinale auf Höhe C7 über?~In das Lig. nuchae~In das Lig. flavum~In das Lig. longitudinale posterius~In das Lig. transversum atlantis
+8~Bänder~Wo verlaufen die Ligg. interspinalia?~Zwischen den Dornfortsätzen~Zwischen den Querfortsätzen~Über die Spitzen der Dornfortsätze~Vor den Wirbelkörpern
+8~Bänder~Wo verlaufen die Ligg. intertransversaria?~Zwischen den Querfortsätzen~Zwischen den Dornfortsätzen~Hinter den Wirbelkörpern~Über die Spitzen der Dornfortsätze
+8~Palpation~Welcher Dornfortsatz ist der erste, der sich gut durch die Haut tasten lässt?~Dornfortsatz des 7. Halswirbels (Vertebra prominens)~Dornfortsatz des 2. Halswirbels~Dornfortsatz des 1. Brustwirbels~Dornfortsatz des 4. Lendenwirbels
+8~Palpation~Wo ist der Querfortsatz des Atlas zu tasten?~Hinter dem R. mandibulae, etwa 1 cm kaudal und ventral der Spitze des Proc. mastoideus~Am Hinterhaupt unter der Protuberantia occipitalis~Neben dem Dornfortsatz von C7~Oberhalb der Clavicula
+8~Muskeln~Was bedeutet "autochthon"?~Ortsständig, nicht eingewandert~Eingewandert~Oberflächlich~Gefäßfrei
+8~Muskeln~Von welchen Nervenästen werden die autochthonen Rückenmuskeln innerviert?~Rami dorsales der Spinalnerven~Rami ventrales der Spinalnerven~N. accessorius~N. phrenicus
+8~Muskeln~Welcher Muskel gehört zu den nicht autochthonen Rückenmuskeln?~M. latissimus dorsi~M. multifidus~M. iliocostalis~M. longissimus
+8~Muskeln~Welche Systeme gehören zum medialen Trakt der autochthonen Rückenmuskeln?~Spinales und transversospinales System~Sakrospinales System~Spinotransversales System~Intertransversales System
+8~Muskeln~Welche Muskeln bilden das sakrospinale System?~M. iliocostalis und M. longissimus~M. multifidus und Mm. rotatores~M. spinalis und Mm. interspinales~M. splenius und Mm. intertransversarii
+8~Muskeln~Was ist der laterale Trakt der autochthonen Rückenmuskulatur?~M. erector spinae~M. multifidus~M. semispinalis~Mm. rotatores
+8~Muskeln~Zu welchem System gehört der M. multifidus?~Transversospinales System~Sakrospinales System~Spinales System~Intertransversales System
+8~Muskeln~Was bewirkt die beidseitige Kontraktion der autochthonen Rückenmuskeln?~Dorsalextension bzw. Rumpfaufrichtung~Neigung zur gleichen Seite~Ventralflexion~Rotation zur Gegenseite
+8~Muskeln~Wie wirken die autochthonen Rückenmuskeln zu den Bauchmuskeln?~Antagonistisch~Synergistisch~Gar nicht~Nur in der Atmung
+8~Muskeln~Was geschieht mit dem Zwerchfell bei der Inspiration?~Es senkt sich~Es hebt sich~Es bleibt unverändert~Es erschlafft und wölbt sich nach oben`;
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const LS={g(k){try{return JSON.parse(localStorage.getItem("anq_"+k))}catch(e){return null}},s(k,v){try{localStorage.setItem("anq_"+k,JSON.stringify(v))}catch(e){}}};
 const OKS={},PC={};QT.forEach(([t])=>OKS[t]=new Set(LS.g("ok"+t)||[]));
@@ -342,7 +417,7 @@ function pool(t){if(PC[t])return PC[t];const P=[];let i=0;HQ.split("\n").forEach
 const L=M.filter(m=>+m.p.split(":")[0]===t||(t===3&&m.n==="M. gastrocnemius"));
 L.forEach(m=>[["v","Welcher Nerv versorgt "+m.n+"?"],["u","Wo liegt der Ursprung von "+m.n+"?"],["a","Wo liegt der Ansatz von "+m.n+"?"],["f","Welche Funktion hat "+m.n+"?"]].forEach(([k,q])=>{const u=x=>[...new Set(x.map(y=>y[k]).filter(v=>v!==m[k]))];P.push({id:"m"+M.indexOf(m)+k,c:"Muskeln",q,a:m[k],d:u(L),g:u(M)})}));return PC[t]=P}
 function opts(q){let d=sh(q.d).slice(0,3);if(d.length<3)d=d.concat(sh(q.g.filter(x=>!d.includes(x)&&x!==q.a)).slice(0,3-d.length));return sh([q.a,...d])}
-function draw(t){const P=pool(t),L=new Set(LS.g("last"+t)||[]),by={};CATS.forEach(c=>by[c]=sh(P.filter(q=>q.c===c)).sort((a,b)=>L.has(a.id)-L.has(b.id)));const o=[];let i=Math.random()*4|0;while(o.length<10&&CATS.some(c=>by[c].length)){const c=CATS[i++%4];if(by[c].length)o.push(by[c].shift())}return sh(o)}
+function draw(t){const P=pool(t),L=new Set(LS.g("last"+t)||[]),by={};CATS.forEach(c=>by[c]=sh(P.filter(q=>q.c===c)).sort((a,b)=>L.has(a.id)-L.has(b.id)));const o=[];let i=Math.random()*CATS.length|0;while(o.length<10&&CATS.some(c=>by[c].length)){const c=CATS[i++%CATS.length];if(by[c].length)o.push(by[c].shift())}return sh(o)}
 const pct=t=>{const P=pool(t);return Math.round(100*P.filter(q=>OKS[t].has(q.id)).length/P.length)};
 let S=null;const HINT='<p class="cap">Wähle links ein Quiz aus, um zu starten. Jedes Quiz enthält 10 zufällig gewählte Fragen aus dem Fragenpool des jeweiligen Skripts (Knochen &amp; Gelenke, Bänder, Muskeln, Palpation). Bei jedem Neustart werden neue Fragen gezogen.</p>';
 function ql(){$("ql").innerHTML=QT.map(([t,n])=>`<button class="qi${S&&S.t===t?" on":""}" data-t="${t}"><b>Teil ${t} · ${E(n)}</b><span class="pb"><i style="width:${pct(t)}%"></i></span><small>Fortschritt: ${pct(t)} % · ${pool(t).length} Fragen im Pool</small></button>`).join("")}

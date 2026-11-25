@@ -18,3 +18,9 @@ Die Abbildungen im Ordner `images` stammen aus den Skripten (Prometheus-Atlas, T
 
 - Der Quiz-Fortschritt wird im Browser (localStorage) gespeichert und gilt pro Gerät und Browser.
 - Änderungen: Datei im Repository ersetzen, nach kurzer Zeit ist die Seite aktualisiert.
+
+## Entwicklungsworkflow (zwei Branches)
+
+- `main` enthält die veröffentlichte Version (GitHub Pages baut von diesem Branch).
+- `dev` dient der Entwicklung. Änderungen werden zuerst dort committet und lokal getestet.
+- Release: `git switch main`, `git merge --no-ff dev`, `git push origin main`, danach zurück mit `git switch dev`.
