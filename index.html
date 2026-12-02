@@ -27,7 +27,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .sk{display:flex;flex-wrap:wrap;gap:14px;padding:6px 0}.sk img{max-height:320px;max-width:100%;border-radius:8px;border:1px solid var(--bd);background:#fff}.sk h4{margin:0 0 4px;font-size:.9rem}.sk figure{display:inline-block;margin:0 8px 4px 0;text-align:center}.sk svg{height:150px;width:auto;background:var(--bg);border-radius:8px}.sk small{display:block;color:var(--mut);font-size:.72rem}.cap{font-size:.8rem;color:var(--mut);margin:2px 0}.tg{margin-top:4px;background:none;border:1px solid var(--bd);border-radius:6px;color:var(--ac);padding:1px 8px;font:inherit;font-size:.78rem;cursor:pointer}.ref{font-size:.75rem;color:var(--mut)}summary{cursor:pointer;color:var(--ac);font-size:.85rem}
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd)}.nav b{margin-right:auto;font-size:1.15rem}.nav button{font:inherit;font-size:1.05rem;font-weight:600;padding:10px 24px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}.nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}.qz{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}@media(max-width:720px){.qz{grid-template-columns:1fr}}.ql{display:flex;flex-direction:column;gap:8px}.qi{text-align:left;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer}.qi.on{border-color:var(--ac)}.qi b{display:block;margin-bottom:6px}.qi small{color:var(--mut)}.pb{display:block;height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:4px 0}.pb i{display:block;height:100%;background:var(--ac);border-radius:99px}.op{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}.op.ok{border-color:#16a34a;background:rgba(22,163,74,.18)}.op.no{border-color:#dc2626;background:rgba(220,38,38,.18)}
 [hidden]{display:none}
-</style></head><body><nav class="nav"><b>Anatomie I</b><button id="n1" class="on">Muskel-Lernen</button><button id="n2">Quiz</button></nav><main><div id="a1">
+</style></head><body><nav class="nav"><b>Anatomie I</b><button id="n1" class="on">Muskel-Lernen</button><button id="n2">Quiz</button><button id="n3">Knochen-Lernen</button></nav><main><div id="a1">
 <h1>Muskel-Lernseite</h1><p class="sub">Anatomie I · SRH Fachschulen · Dozentin: Elena Weber (Hüfte, Knie, Unterschenkel/Fuß, Schulter, Ellenbogen, Unterarm, Hand, Wirbelsäule, Thorax)</p>
 <div class="tabs"><button id="t1" class="on">Übersicht</button><button id="t2">Suche nach Struktur</button><button id="t3">Suche nach Bewegung</button></div>
 <section id="ov"><div class="bar"><select id="rg"></select><input id="q1" placeholder="Filter (Muskel, Ursprung, Ansatz, Funktion, Nerv …)"></div><p class="cnt" id="c1"></p>
@@ -35,7 +35,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 <section id="su" hidden><div class="bar"><select id="fd"><option value="u">Ursprung</option><option value="a">Ansatz</option><option value="v">Nerv (Innervation)</option></select><input id="q2" list="dl" placeholder="Struktur eingeben, z. B. Tuber ischiadicum" autocomplete="off"><datalist id="dl"></datalist></div>
 <div class="chips" id="ch"></div><p class="cnt" id="c2"></p><div id="rs"></div></section>
 <section id="mv" hidden><p class="cnt" id="l1">1. Gelenk wählen</p><div class="chips" id="jc"></div><p class="cnt" id="l2" hidden>2. Bewegung wählen</p><div class="chips" id="mc"></div><p class="cnt" id="c3"></p><div id="r3"></div></section></div>
-<div id="a2" hidden><h1>Quiz</h1><p class="sub">Je Skript ein Quiz mit 10 zufälligen Fragen aus dem Fragenpool</p><div class="qz"><div id="ql" class="ql"></div><div id="qm"></div></div></div>
+<div id="a3" hidden></div><div id="a2" hidden><h1>Quiz</h1><p class="sub">Je Skript ein Quiz mit 10 zufälligen Fragen aus dem Fragenpool</p><div class="qz"><div id="ql" class="ql"></div><div id="qm"></div></div></div>
 </main>
 <script>
 const D=`M. iliopsoas|1|M. psoas major: Seitenflächen BWK 12 mit Disci intervertebrales, Procc. costales LWK 1–5; M. iliacus: Fossa iliaca|Trochanter minor des Femur|HG: Fx, AR; LWS: einseitig Lateralflexion, beidseitig Aufrichtung des Rumpfes|N. femoralis (L1–4), direkte Äste des Plexus lumbalis|2:49
@@ -435,9 +435,9 @@ document.querySelectorAll("#qm .op").forEach(x=>{if(q.o[+x.dataset.k]===q.a)x.cl
 if(ok)S.sc++;else{b.classList.add("no");S.w.push(q)}
 if(ok&&!OKS[S.t].has(q.id)){OKS[S.t].add(q.id);LS.s("ok"+S.t,[...OKS[S.t]]);ql()}
 $("fb").textContent=ok?"Richtig!":"Leider falsch. Richtig ist: "+q.a;$("nx").hidden=false}};
-const nv=n=>{$("a1").hidden=n!==1;$("a2").hidden=n!==2;$("n1").className=n===1?"on":"";$("n2").className=n===2?"on":""};
-$("n1").onclick=()=>nv(1);$("n2").onclick=()=>nv(2);
+const nv=n=>{$("a1").hidden=n!==1;$("a2").hidden=n!==2;$("a3").hidden=n!==3;$("n1").className=n===1?"on":"";$("n2").className=n===2?"on":"";$("n3").className=n===3?"on":"";if(n===3&&window.bonesInit)bonesInit()};
+$("n1").onclick=()=>nv(1);$("n2").onclick=()=>nv(2);$("n3").onclick=()=>nv(3);
 ql();$("qm").innerHTML=HINT;
 document.addEventListener("error",e=>{if(e.target.tagName==="IMG"){const p=document.createElement("span");p.className="cap";p.textContent="Abbildung nicht enthalten – siehe "+e.target.dataset.r;e.target.replaceWith(p)}},true);
 ov();fd();
-</script></body></html>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="knochen.js"></script></body></html>
