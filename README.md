@@ -18,3 +18,16 @@ Die Abbildungen im Ordner `images` stammen aus den Skripten (Prometheus-Atlas, T
 
 - Der Quiz-Fortschritt wird im Browser (localStorage) gespeichert und gilt pro Gerät und Browser.
 - Änderungen: Datei im Repository ersetzen, nach kurzer Zeit ist die Seite aktualisiert.
+
+## Knochen-Lernen (3D)
+
+- Die Modelle liegen als einzelne Dateien in `models/` (die Liste der Knochen und Strukturen steht in `index.json` im Hauptordner), erzeugt aus `HumanSkelett.glb` (Z-Anatomy).
+- Wegen des Ladens der Modelle muss die Seite lokal über einen Server geöffnet werden: `python3 -m http.server 8000` im Repo-Ordner, dann `http://localhost:8000`. Ein Doppelklick auf `index.html` reicht dafür nicht. Auf GitHub Pages funktioniert es ohne Zusatz.
+- Z-Anatomy-Modelle stehen unter CC BY-SA 4.0: Quelle nennen (z-anatomy.com) und die Lizenz prüfen, bevor die Seite öffentlich wird.
+- Die Originaldatei `HumanBodyAnatomy.glb` (155 MB) gehört nicht ins Repo (steht in `.gitignore`).
+
+## Entwicklungsworkflow (zwei Branches)
+
+- `main` enthält die veröffentlichte Version (GitHub Pages baut von diesem Branch).
+- `dev` dient der Entwicklung. Änderungen werden zuerst dort committet und lokal getestet.
+- Release: `git switch main`, `git merge --no-ff dev`, `git push origin main`, danach zurück mit `git switch dev`.
